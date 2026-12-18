@@ -226,7 +226,7 @@ def armar(pagina, idioma, datos, fuente):
             p = re.sub(r'\s(%s)="([^"]*)"' % '|'.join(map(re.escape, atributos)), atributo, p)
             if p.startswith('<meta') and re.search(r'name="description"|property="og:(title|description)"', p):
                 p = re.sub(r'(content=")([^"]*)(")', lambda m: m.group(1) + html.escape(traducir(html.unescape(m.group(2))), quote=True) + m.group(3), p)
-            p = re.sub(r'(\s(?:src|href|data-src)=")([^"]*)(")', lambda m: m.group(1) + absoluta(m.group(2)) + m.group(3), p)
+            p = re.sub(r'(\s(?:src|href|data-src|poster)=")([^"]*)(")', lambda m: m.group(1) + absoluta(m.group(2)) + m.group(3), p)
             salida.append(p)
         else:
             salida.append(html.escape(traducir(html.unescape(p)), quote=False))
@@ -260,13 +260,14 @@ def armar_index(s, idioma):
     s = s.replace(f'hreflang="{conf["lang"]}" lang="{conf["lang"]}"', f'hreflang="{conf["lang"]}" lang="{conf["lang"]}" aria-current="page"')
     una_vez('<use href="#f-uy"/></svg></span><span class="lang-code">ES</span>',
             f'<use href="#f-{conf["bandera"]}"/></svg></span><span class="lang-code">{idioma.upper()}</span>')
-    # El tablero del supervisor y su foto (la del celular), en el idioma de la página
-    una_vez('data-src="/tablero.html"', f'data-src="/tablero-{idioma}.html"')
-    foto = f'tablero-foto-{idioma}.webp'
-    if os.path.exists(os.path.join(RAIZ, foto)):
-        una_vez('src="/tablero-foto.webp"', f'src="/{foto}"')
-    else:
-        print(f'Aviso: no está {foto}; /{idioma} usa la foto del tablero en español.')
+    # El tablero del supervisor y su foto (la del celular), en el idioma de la página, si la landing lo incrusta
+    if 'data-src="/tablero.html"' in s:
+        una_vez('data-src="/tablero.html"', f'data-src="/tablero-{idioma}.html"')
+        foto = f'tablero-foto-{idioma}.webp'
+        if os.path.exists(os.path.join(RAIZ, foto)):
+            una_vez('src="/tablero-foto.webp"', f'src="/{foto}"')
+        else:
+            print(f'Aviso: no está {foto}; /{idioma} usa la foto del tablero en español.')
     # Prefijos de WhatsApp: en orden alfabético del idioma y, en portugués, Brasil primero elegido
     m = re.search(r'(<select id="f-prefijo"[^>]*>)(.*?)(</select>)', s, re.S)
     opciones = re.findall(r'<option value="([^"]*)"( selected)?>([^<]*)</option>', m.group(2))
