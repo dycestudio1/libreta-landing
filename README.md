@@ -31,7 +31,7 @@ Cada cambio que entra a `main` se publica solo en libreta.dev a los pocos segund
 - **Login:** el link del encabezado, el del menú del celular y el del pie llevan a `https://app.libreta.dev/login`.
 - **El inicio:** a la izquierda el título; a la derecha el video de la app y, de fondo, una ciudad animada (`canvas#ciudad`) donde tres vendedores recorren su ruta y cada parada suma una venta. Respeta `prefers-reduced-motion`.
 - **Resultados:** los números de `#resultados` son medidos (1.024 visitas a 135 comercios contra el año anterior). Si cambian, cambiarlos también en `api/chat.js`.
-- **Testimonios:** los tres de `#testimonios` son de ejemplo y están marcados «Ejemplo, a reemplazar». Se reemplazan por testimonios reales, con permiso, antes de publicar.
+- **Testimonios:** por ahora la página no tiene. Se suman cuando haya testimonios reales, con permiso: una sección `#testimonios` (los estilos `.testi` ya están en `index.html`) y su link en el menú, el menú del celular y el pie.
 - **Menú:** desde 1200 px se ven los links; debajo, el menú hamburguesa con las secciones, la demo, Login y los idiomas.
 - **Dominio:** si cambia, hay que actualizar `<link rel="canonical">`, `og:url` y `og:image` (hoy `https://www.libreta.dev/`, porque libreta.dev redirige a www).
 - **Marca:** colores Vereda `#0B6E7C` y Aviso `#FF6A3D`; letras Figtree e IBM Plex Mono.
