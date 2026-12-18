@@ -156,11 +156,6 @@
    "en": "What happens when your team goes out with Libreta."
   },
   {
-   "es": "Resultados medidos con lo que facturó el sistema, sobre 1.024 visitas a 135 comercios, contra las mismas fechas del año anterior.",
-   "pt": "Resultados medidos com o que o sistema faturou, sobre 1.024 visitas a 135 pontos de venda, comparados com as mesmas datas do ano anterior.",
-   "en": "Results measured against what the system invoiced, across 1,024 visits to 135 stores, compared with the same dates the year before."
-  },
-  {
    "es": "crecen en promedio las compras de los comercios que se visitan con Libreta.",
    "pt": "crescem, em média, as compras dos pontos de venda visitados com o Libreta.",
    "en": "is the average growth in purchases from stores visited with Libreta."
@@ -1144,6 +1139,11 @@
    "es": "App en el celular de cada vendedor de calle, conectada al sistema de gestión: a quién visitar, qué ofrecerle a cada cliente, qué cobrar y pedidos que entran solos al sistema.",
    "pt": "App no celular de cada vendedor externo, conectado ao sistema de gestão: quem visitar, o que oferecer a cada cliente, o que cobrar e pedidos que entram sozinhos no sistema.",
    "en": "App on every field sales rep’s phone, connected to the management system: who to visit, what to offer each customer, what to collect, and orders that flow straight into the system."
+  },
+  {
+   "es": "Resultados medidos con Libreta, contra el mismo período del año anterior.",
+   "pt": "Resultados medidos com o Libreta, comparados com o mesmo período do ano anterior.",
+   "en": "Results measured with Libreta, compared with the same period the year before."
   }
  ],
  "iguales": [
